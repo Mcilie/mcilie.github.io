@@ -25,13 +25,26 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(91.83deg, rgb(208, 60, 74) 2.26%, rgb(172, 74, 218) 95.81%);
+      background: #000 url('darkbg.svg') center center / cover;
+      overflow: hidden;
+    }
+
+    #balls {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
     }
 
     .hero-content {
+      position: relative;
       text-align: center;
       z-index: 10;
       padding-bottom: 8rem;
+      pointer-events: none;
     }
 
     .hero-greeting {
@@ -61,6 +74,7 @@
       left: 0;
       right: 0;
       padding: 0 1rem;
+      z-index: 10;
     }
 
     .hero-card-inner {
@@ -327,6 +341,7 @@
 <body>
   <!-- Hero Section -->
   <div class="hero">
+    <canvas id="balls" aria-hidden="true"></canvas>
     <div class="hero-content">
       <div class="hero-greeting">HI THERE 👋 I'M</div>
       <div class="hero-name">
@@ -359,7 +374,6 @@
 
       <div class="chips">
         <a href="https://github.com/Mcilie" class="chip">Github</a>
-        <a href="https://mci.sh/resume_current.pdf" class="chip">Resume</a>
         <a href="https://www.linkedin.com/in/michael-ilie-8535b9123/" class="chip">LinkedIn</a>
         <a href="mailto:mcilie@icloud.com" class="chip">Email</a>
       </div>
@@ -472,6 +486,192 @@
   <footer>
     © 2021-<script>document.write(new Date().getFullYear())</script> Michael Ilie
   </footer>
+
+  <!-- The balls: vanilla port of the old react-three-fiber Ball.tsx, same library versions, no build step -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.130.1/build/three.module.js",
+      "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.18.0/dist/cannon-es.js",
+      "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.22.1/build/postprocessing.esm.js"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import * as CANNON from 'cannon-es';
+    import { EffectComposer, RenderPass, NormalPass, EffectPass, SSAOEffect, BlendFunction } from 'postprocessing';
+
+    const canvas = document.getElementById('balls');
+    const hero = canvas.parentElement;
+
+    // --- renderer / scene (mirrors the old <Canvas> props) ---
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      stencil: false,
+      depth: false,
+      antialias: false,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(1.5);
+    renderer.setClearAlpha(0);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.5;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 10, 40);
+    camera.position.set(0, 0, 20);
+    camera.lookAt(0, 0, 0);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const spot = new THREE.SpotLight('#00F0FF', 1, 0, 0.1, 1);
+    spot.position.set(20, 20, 25);
+    scene.add(spot);
+    const dir1 = new THREE.DirectionalLight('#FF4161', 18);
+    dir1.position.set(100, -80, -40);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight('#353197', 13);
+    dir2.position.set(0, -15, 0);
+    scene.add(dir2);
+
+    // --- physics (mirrors <Physics gravity={[0,0,0]} iterations={1} broadphase="SAP">) ---
+    const world = new CANNON.World();
+    world.gravity.set(0, 0, 0);
+    world.allowSleep = false;
+    world.solver.tolerance = 0.001;
+    world.solver.iterations = 1;
+    world.broadphase = new CANNON.SAPBroadphase(world);
+    world.broadphase.axisIndex = 0;
+    world.defaultContactMaterial.contactEquationStiffness = 1e6;
+
+    const addPlane = (position, rotation) => {
+      const body = new CANNON.Body({ mass: 0 });
+      body.addShape(new CANNON.Plane());
+      body.position.set(...position);
+      body.quaternion.setFromEuler(...rotation);
+      world.addBody(body);
+    };
+    addPlane([0, -4, -4], [-Math.PI / 2, 0, 0]);
+    addPlane([0, 4, -4], [Math.PI / 2, 0, 0]);
+    addPlane([0, 0, 0], [0, 0, 0]);
+    addPlane([0, 0, 8], [0, -Math.PI, 0]);
+
+    // The invisible sphere that follows the mouse and shoves the balls around
+    const pointer = new CANNON.Body({ type: CANNON.Body.KINEMATIC });
+    pointer.addShape(new CANNON.Sphere(2));
+    world.addBody(pointer);
+
+    const baubleMaterial = new THREE.MeshLambertMaterial({ color: '#040307', emissive: 'black' });
+    const sphereGeometry = new THREE.SphereGeometry(1, 10, 10);
+    const baubles = [...Array(10)].map(() => {
+      const args = [0.6, 0.6, 0.6, 0.8, 0.8, 1][Math.floor(Math.random() * 6)];
+      const body = new CANNON.Body({ mass: args, angularDamping: 0.2, linearDamping: 0.95 });
+      body.addShape(new CANNON.Box(new CANNON.Vec3(args * 0.2, args * 0.2, args * 0.2)), new CANNON.Vec3(0, 0, 1.2 * args));
+      body.addShape(new CANNON.Sphere(args));
+      body.position.set(2 - Math.random() * 4, 2 - Math.random() * 4, args === 1 ? -args : 0);
+      world.addBody(body);
+      const mesh = new THREE.Mesh(sphereGeometry, baubleMaterial);
+      mesh.scale.setScalar(args);
+      scene.add(mesh);
+      return { args, body, mesh };
+    });
+
+    // --- postprocessing (mirrors <EffectComposer multisampling={4}> with two SSAO passes) ---
+    const composer = new EffectComposer(renderer, {
+      multisampling: renderer.capabilities.isWebGL2 ? 4 : 0
+    });
+    composer.addPass(new RenderPass(scene, camera));
+    const normalPass = new NormalPass(scene, camera);
+    composer.addPass(normalPass);
+    const ssao = opts =>
+      new SSAOEffect(camera, normalPass.renderTarget.texture, {
+        blendFunction: BlendFunction.MULTIPLY,
+        rings: 4,
+        distanceThreshold: 1,
+        distanceFalloff: 0,
+        rangeThreshold: 0.5,
+        rangeFalloff: 0.1,
+        scale: 0.5,
+        bias: 0.5,
+        intensity: 30,
+        luminanceInfluence: 0.6,
+        color: 'black',
+        ...opts
+      });
+    const effectPass = new EffectPass(camera, ssao({ samples: 11, radius: 30 }), ssao({ samples: 21, radius: 5 }));
+    effectPass.renderToScreen = true;
+    composer.addPass(effectPass);
+
+    // --- sizing / mouse ---
+    const viewport = { width: 1, height: 1 };
+    const resize = () => {
+      const w = hero.clientWidth;
+      const h = hero.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      composer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      viewport.height = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.position.z;
+      viewport.width = viewport.height * camera.aspect;
+    };
+    new ResizeObserver(resize).observe(hero);
+    resize();
+
+    const mouse = { x: 0, y: 0 };
+    window.addEventListener('pointermove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    });
+
+    // --- loop (only runs while the hero is on screen) ---
+    const force = new CANNON.Vec3();
+    const STEP = 1 / 60;
+    let last = 0;
+    let acc = 0;
+    let running = false;
+
+    const frame = now => {
+      if (!running) return;
+      requestAnimationFrame(frame);
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+
+      acc += dt;
+      while (acc >= STEP) {
+        acc -= STEP;
+        pointer.position.set((mouse.x * viewport.width) / 2, (mouse.y * viewport.height) / 2, 2.5);
+        for (const { args, body } of baubles) {
+          // pull every ball back toward the center
+          force.copy(body.position);
+          force.normalize();
+          force.scale(-args * 35, force);
+          body.applyForce(force);
+        }
+        world.step(STEP);
+      }
+
+      for (const { body, mesh } of baubles) {
+        mesh.position.copy(body.position);
+        mesh.quaternion.copy(body.quaternion);
+      }
+      composer.render(dt);
+    };
+
+    new IntersectionObserver(([entry]) => {
+      const visible = entry.isIntersecting;
+      if (visible && !running) {
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(frame);
+      } else if (!visible) {
+        running = false;
+      }
+    }).observe(hero);
+  </script>
 </body>
 </html>
 
