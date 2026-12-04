@@ -80,11 +80,7 @@
     .hero-card-inner {
       max-width: 1200px;
       margin: 0 auto;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       height: 16rem;
-      border-radius: 1.5rem 1.5rem 0 0;
       padding: 2.5rem;
       display: flex;
       align-items: center;
@@ -114,84 +110,12 @@
       transform: scale(1.1);
     }
 
-    .hero-card-text {
-      color: #d1d5db;
-      font-size: 0.95rem;
-    }
-
-    .hero-card-text p {
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-card-text .bold {
-      color: #fff;
-      font-weight: 700;
-    }
-
-    /* Main Content */
-    main {
-      position: relative;
-      z-index: 20;
-      background-color: #000;
-      min-height: 100vh;
-      padding-top: 5rem;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-
-    /* Animated Blur */
-    .blur-effect {
-      position: absolute;
-      top: 7.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 24rem;
-      height: 5rem;
-      background: linear-gradient(91.83deg, rgb(208, 60, 74) 2.26%, rgb(172, 74, 218) 95.81%);
-      filter: blur(60px);
-      animation: pulse 10s ease-in-out infinite;
-      z-index: 0;
-    }
-
-    @keyframes pulse {
-      0% {
-        transform: translateX(-50%) rotate(0deg);
-        filter: blur(50px);
-        border-radius: 5px;
-      }
-      33% {
-        transform: translateX(-50%) rotate(-0.5deg) translate(1px, -1px) scale(1.01);
-        filter: blur(60px);
-        border-radius: 3px;
-      }
-      67% {
-        transform: translateX(-50%) rotate(1deg) translate(-1px, -1px) scale(0.99);
-        filter: blur(70px);
-        border-radius: 7px;
-      }
-      100% {
-        transform: translateX(-50%) rotate(0deg);
-        filter: blur(50px);
-        border-radius: 5px;
-      }
-    }
-
     /* Chips/Links */
     .chips {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 1rem;
-      max-width: 32rem;
-      margin: 0 auto;
-      padding: 2rem 0;
-      position: relative;
-      z-index: 10;
     }
 
     .chip {
@@ -207,83 +131,6 @@
 
     .chip:hover {
       color: #9ca3af;
-    }
-
-    /* Section Title */
-    .section-title {
-      text-align: center;
-      margin-top: 5rem;
-      margin-bottom: 3rem;
-      font-size: 3rem;
-      font-weight: 900;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      padding-bottom: 5rem;
-    }
-
-    .card {
-      min-height: 150px;
-      background-color: #111;
-      border-radius: 0.5rem;
-      padding: 1.5rem;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .card:hover {
-      background-color: #1a1a1a;
-    }
-
-    .card-title {
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-
-    .card-desc {
-      color: #d1d5db;
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-    }
-
-    .card-tags {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .tag {
-      background-color: #000;
-      padding: 0.25rem 0.75rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      border-radius: 0.375rem;
-      color: #d1d5db;
-    }
-
-    .tag.current {
-      color: #4ade80;
-    }
-
-    .tag.research {
-      color: #a78bfa;
-    }
-
-    .tag.funded {
-      color: #ca8a04;
-    }
-
-    .card.center {
-      display: flex;
-      justify-content: center;
-      align-items: center;
     }
 
     /* Footer */
@@ -317,21 +164,9 @@
         width: 50px;
         height: 50px;
       }
-
-      .hero-card-text {
-        font-size: 0.85rem;
-      }
-
-      .section-title {
-        font-size: 2rem;
-      }
     }
 
     @media (min-width: 768px) {
-      .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       .hero-name {
         font-size: 6rem;
       }
@@ -343,7 +178,7 @@
   <div class="hero">
     <canvas id="balls" aria-hidden="true"></canvas>
     <div class="hero-content">
-      <div class="hero-greeting">HI THERE 👋 I'M</div>
+      <div class="hero-greeting">HOWDY! MY NAME IS</div>
       <div class="hero-name">
         <span class="first-name">Michael</span>
         <span>Ilie</span>
@@ -356,151 +191,39 @@
           <div class="profile-image">
             <img src="headshot.jpeg" alt="Michael Ilie">
           </div>
-          <div class="hero-card-text">
-            <p>
-              I am a technical <span class="bold">Entrepreneur</span>. I make software, tinker with <span class="bold">hardware</span>, and put these two things together to create something <span class="bold">meaningful</span> and useful. I work at <span class="bold">startups</span>, do <span class="bold">AI safety research</span>, and play DCS Flight Sim on the side.
-            </p>
-            <p>Currently, I'm at <span class="bold">HackAPrompt</span>.</p>
+          <div class="chips">
+            <a href="https://github.com/Mcilie" class="chip">Github</a>
+            <a href="https://www.linkedin.com/in/michael-ilie-8535b9123/" class="chip">LinkedIn</a>
+            <a href="mailto:mcilie@icloud.com" class="chip">Email</a>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Main Content -->
-  <main>
-    <div class="container">
-      <div class="blur-effect"></div>
-
-      <div class="chips">
-        <a href="https://github.com/Mcilie" class="chip">Github</a>
-        <a href="https://www.linkedin.com/in/michael-ilie-8535b9123/" class="chip">LinkedIn</a>
-        <a href="mailto:mcilie@icloud.com" class="chip">Email</a>
-      </div>
-
-      <div class="section-title">Projects / Experience</div>
-
-      <div class="projects-grid">
-        <a href="https://hackaprompt.com" class="card">
-          <div class="card-title">HackAPrompt | Head of Research</div>
-          <div class="card-desc">Human red-teaming based AI safety research.</div>
-          <div class="card-tags">
-            <span class="tag current">Current</span>
-            <span class="tag research">Research</span>
-          </div>
-        </a>
-
-        <!-- <a href="https://sociable.how/" class="card">
-          <div class="card-title">Sociable AI | Lead AI researcher</div>
-          <div class="card-desc">AI automation for social media marketing.</div>
-          <div class="card-tags">
-            <span class="tag">Startup</span>
-          </div>
-        </a> -->
-
-        <!-- <a href="https://learnprompting.org" class="card">
-          <div class="card-title">Learn Prompting | Government Contracting Specialist</div>
-          <div class="card-desc">Upskilling our federal workforce in the age of AI.</div>
-          <div class="card-tags">
-            <span class="tag">Startup</span>
-          </div>
-        </a> -->
-
-        <a href="https://www.careplots.com/" class="card">
-          <div class="card-title">Careplots Inc. | Applied ML Researcher</div>
-          <div class="card-desc">Spearheading LLM solution prototypes for Government research.</div>
-          <div class="card-tags">
-            <span class="tag">Startup</span>
-          </div>
-        </a>
-
-        <a href="https://trigaten.github.io/Prompt_Survey_Site/" class="card">
-          <div class="card-title">The Prompt Report | First Author</div>
-          <div class="card-desc">Surveying the field of prompt engineering and mapping out emerging innovations in how we utilize language models.</div>
-          <div class="card-tags">
-            <span class="tag research">Research</span>
-          </div>
-        </a>
-
-        <a href="https://startupshell.org/" class="card">
-          <div class="card-title">Startup Shell | Cohort Fall '23</div>
-          <div class="card-desc">Collaborating with UMD's Finest Entrepreneurs.</div>
-          <div class="card-tags">
-            <span class="tag current">Current</span>
-            <span class="tag">School Club</span>
-          </div>
-        </a>
-
-        <a href="https://lumoscan.com" class="card">
-          <div class="card-title">Lumo Imaging | Senior R&D Engineer, Grant Writer</div>
-          <div class="card-desc">Using AI and Computer Vision to make full body dermoscopy affordable and accessible to all.</div>
-          <div class="card-tags">
-            <span class="tag">Startup</span>
-            <span class="tag funded">STTR Funded</span>
-          </div>
-        </a>
-
-        <a href="https://cisionvision.com" class="card">
-          <div class="card-title">Cision Vision | Embedded Engineer, Project Manager</div>
-          <div class="card-desc">Conducted R&D on medical imaging systems, conducted market research, hired key contractors, and project managed team.</div>
-          <div class="card-tags">
-            <span class="tag">Startup</span>
-            <span class="tag funded">SBIR Funded</span>
-          </div>
-        </a>
-
-        <a href="https://www.blair3sat.com/" class="card">
-          <div class="card-title">blair3sat | Optical Lead</div>
-          <div class="card-desc">Led optical simulations to develop a small satellite that measures electron density in the ionosphere.</div>
-          <div class="card-tags">
-            <span class="tag">School Club</span>
-          </div>
-        </a>
-
-        <a href="http://www.medapptic.com/" class="card">
-          <div class="card-title">MedApptic | Lead Software Engineer</div>
-          <div class="card-desc">Worked to build an electronic drug dispenser system that integrates with existing digital infrastructure.</div>
-          <div class="card-tags">
-            <span class="tag">Startup</span>
-            <span class="tag funded">SBIR Funded</span>
-          </div>
-        </a>
-
-        <a href="https://www.psyonic.io/" class="card">
-          <div class="card-title">Psyonic | Mechatronics Intern</div>
-          <div class="card-desc">Helped develop advanced prostheses that are affordable for everyone worldwide.</div>
-          <div class="card-tags">
-            <span class="tag">Startup</span>
-            <span class="tag funded">SBIR Funded</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/Mcilie?tab=repositories" class="card center">
-          <div class="card-title">More Works →</div>
-        </a>
-      </div>
-    </div>
-  </main>
-
   <!-- Footer -->
   <footer>
     © 2021-<script>document.write(new Date().getFullYear())</script> Michael Ilie
   </footer>
 
-  <!-- The balls: vanilla port of the old react-three-fiber Ball.tsx, same library versions, no build step -->
+  <!-- The balls: vanilla port of the old react-three-fiber Ball.tsx, no build step.
+       The old site ran three r130; the numbers below are tuned so current three renders the same picture. -->
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.130.1/build/three.module.js",
-      "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.18.0/dist/cannon-es.js",
-      "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.22.1/build/postprocessing.esm.js"
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js",
+      "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js"
     }
   }
   </script>
   <script type="module">
     import * as THREE from 'three';
     import * as CANNON from 'cannon-es';
-    import { EffectComposer, RenderPass, NormalPass, EffectPass, SSAOEffect, BlendFunction } from 'postprocessing';
+    import {
+      EffectComposer, RenderPass, NormalPass, EffectPass,
+      SSAOEffect, Effect, BlendFunction
+    } from 'postprocessing';
 
     const canvas = document.getElementById('balls');
     const hero = canvas.parentElement;
@@ -516,25 +239,99 @@
     });
     renderer.setPixelRatio(1.5);
     renderer.setClearAlpha(0);
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.5;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    // ACES tone mapping (exposure 1.5) is done in the ball shader below, as r130 did it
+    renderer.toneMapping = THREE.NoToneMapping;
+
+    // r130 fed hex colors to the shaders as raw linear values; keep doing that
+    const raw = hex => new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, 1, 10, 40);
     camera.position.set(0, 0, 20);
     camera.lookAt(0, 0, 0);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-    const spot = new THREE.SpotLight('#00F0FF', 1, 0, 0.1, 1);
-    spot.position.set(20, 20, 25);
-    scene.add(spot);
-    const dir1 = new THREE.DirectionalLight('#FF4161', 18);
-    dir1.position.set(100, -80, -40);
-    scene.add(dir1);
-    const dir2 = new THREE.DirectionalLight('#353197', 13);
-    dir2.position.set(0, -15, 0);
-    scene.add(dir2);
+    // Lighting. three r130's MeshLambertMaterial lit each vertex (not each pixel) in
+    // non-physical units, tone mapped in the material and drew into an 8-bit buffer;
+    // current three does none of that, so that exact look lives in this small shader.
+    // Same lights as the old <ambientLight>/<spotLight>/<directionalLight>s.
+    const baubleMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        diffuse: { value: raw(0x040307) },
+        exposure: { value: 1.5 },
+        ambient: { value: raw(0xffffff).multiplyScalar(0.75) },
+        spotPosition: { value: new THREE.Vector3(20, 20, 25) },
+        spotColor: { value: raw(0x00f0ff) },
+        spotConeCos: { value: Math.cos(0.1) },
+        dirDirection: {
+          value: [new THREE.Vector3(100, -80, -40).normalize(), new THREE.Vector3(0, -15, 0).normalize()]
+        },
+        dirColor: { value: [raw(0xff4161).multiplyScalar(18), raw(0x353197).multiplyScalar(13)] }
+      },
+      vertexShader: `
+        uniform vec3 ambient;
+        uniform vec3 spotPosition;
+        uniform vec3 spotColor;
+        uniform float spotConeCos;
+        uniform vec3 dirDirection[2];
+        uniform vec3 dirColor[2];
+        varying vec3 vLight;
+
+        void main() {
+          vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+          vec3 n = normalize(mat3(modelMatrix) * normal);
+
+          vec3 light = ambient;
+
+          // spot light aimed at the origin, penumbra 1
+          vec3 toSpot = normalize(spotPosition - worldPosition.xyz);
+          float cone = smoothstep(spotConeCos, 1.0, dot(toSpot, normalize(spotPosition)));
+          light += max(dot(n, toSpot), 0.0) * cone * spotColor;
+
+          for (int i = 0; i < 2; i++) {
+            light += max(dot(n, dirDirection[i]), 0.0) * dirColor[i];
+          }
+
+          vLight = light;
+          gl_Position = projectionMatrix * viewMatrix * worldPosition;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 diffuse;
+        uniform float exposure;
+        varying vec3 vLight;
+
+        // ACES filmic tone mapping, same fit three.js uses
+        vec3 RRTAndODTFit(vec3 v) {
+          vec3 a = v * (v + 0.0245786) - 0.000090537;
+          vec3 b = v * (0.983729 * v + 0.4329510) + 0.238081;
+          return a / b;
+        }
+
+        vec3 aces(vec3 color) {
+          const mat3 ACESInputMat = mat3(
+            vec3(0.59719, 0.07600, 0.02840),
+            vec3(0.35458, 0.90834, 0.13383),
+            vec3(0.04823, 0.01566, 0.83777)
+          );
+          const mat3 ACESOutputMat = mat3(
+            vec3(1.60475, -0.10208, -0.00327),
+            vec3(-0.53108, 1.10813, -0.07276),
+            vec3(-0.07367, -0.00605, 1.07602)
+          );
+          color *= exposure / 0.6;
+          color = ACESOutputMat * RRTAndODTFit(ACESInputMat * color);
+          return clamp(color, 0.0, 1.0);
+        }
+
+        void main() {
+          vec3 color = aces(diffuse * vLight);
+          // the old 8-bit linear buffer gave the dark shading its stepped, faceted look
+          color = floor(color * 255.0 + 0.5) / 255.0;
+          gl_FragColor = vec4(color, 1.0);
+        }
+      `
+    });
 
     // --- physics (mirrors <Physics gravity={[0,0,0]} iterations={1} broadphase="SAP">) ---
     const world = new CANNON.World();
@@ -563,7 +360,6 @@
     pointer.addShape(new CANNON.Sphere(2));
     world.addBody(pointer);
 
-    const baubleMaterial = new THREE.MeshLambertMaterial({ color: '#040307', emissive: 'black' });
     const sphereGeometry = new THREE.SphereGeometry(1, 10, 10);
     const baubles = [...Array(10)].map(() => {
       const args = [0.6, 0.6, 0.6, 0.8, 0.8, 1][Math.floor(Math.random() * 6)];
@@ -580,29 +376,44 @@
 
     // --- postprocessing (mirrors <EffectComposer multisampling={4}> with two SSAO passes) ---
     const composer = new EffectComposer(renderer, {
-      multisampling: renderer.capabilities.isWebGL2 ? 4 : 0
+      multisampling: 4,
+      frameBufferType: THREE.HalfFloatType
     });
     composer.addPass(new RenderPass(scene, camera));
     const normalPass = new NormalPass(scene, camera);
     composer.addPass(normalPass);
-    const ssao = opts =>
-      new SSAOEffect(camera, normalPass.renderTarget.texture, {
+    const ssao = opts => {
+      const effect = new SSAOEffect(camera, normalPass.texture, {
         blendFunction: BlendFunction.MULTIPLY,
+        depthAwareUpsampling: false,
         rings: 4,
         distanceThreshold: 1,
         distanceFalloff: 0,
         rangeThreshold: 0.5,
         rangeFalloff: 0.1,
-        scale: 0.5,
+        minRadiusScale: 0.33,
         bias: 0.5,
-        intensity: 30,
         luminanceInfluence: 0.6,
-        color: 'black',
+        color: raw(0x000000),
         ...opts
       });
-    const effectPass = new EffectPass(camera, ssao({ samples: 11, radius: 30 }), ssao({ samples: 21, radius: 5 }));
-    effectPass.renderToScreen = true;
-    composer.addPass(effectPass);
+      // the old "intensity" was an exponent on the occlusion term, not a multiplier
+      effect.ssaoMaterial.intensity = 30;
+      return effect;
+    };
+    // The old multiply blend also squared the alpha once per SSAO effect, which thinned
+    // the anti-aliased silhouettes into the bright rim around each ball. Keep the rim.
+    const rim = new Effect(
+      'LegacyRim',
+      `void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+        float a2 = inputColor.a * inputColor.a;
+        outputColor = vec4(inputColor.rgb, a2 * a2);
+      }`,
+      { blendFunction: BlendFunction.SET }
+    );
+    composer.addPass(
+      new EffectPass(camera, ssao({ samples: 11, radius: 0.3 }), ssao({ samples: 21, radius: 0.05 }), rim)
+    );
 
     // --- sizing / mouse ---
     const viewport = { width: 1, height: 1 };
